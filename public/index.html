@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fases da Lua — M-1000</title>
+  <meta name="description" content="Descubra a fase da Lua em qualquer data: idade, iluminação e nome da fase, calculados no navegador.">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topo">
+    <span class="marca">M-1000</span>
+    <span class="projeto">playwright-lua-m1000</span>
+  </header>
+
+  <main class="cartao">
+    <h1>Fases da Lua</h1>
+    <p class="subtitulo">Escolha uma data (ou arraste o slider) e veja a fase, a idade e a iluminação da Lua naquele dia.</p>
+
+    <div class="lua-wrap" aria-hidden="true">
+      <div class="lua" id="lua"><div class="sombra" id="sombra"></div></div>
+    </div>
+
+    <h2 class="fase-nome" id="fase-nome">…</h2>
+    <p class="data-formatada" id="data-formatada">…</p>
+
+    <dl class="stats">
+      <div><dt>Idade da Lua</dt><dd id="idade">…</dd></div>
+      <div><dt>Iluminação</dt><dd id="iluminacao">…</dd></div>
+      <div><dt>Próxima Lua Cheia</dt><dd id="proxima-cheia">…</dd></div>
+    </dl>
+
+    <form class="controles" id="formulario">
+      <label for="data">Data</label>
+      <input type="date" id="data" name="data">
+
+      <label for="deslocamento">Deslocar dias <output id="deslocamento-valor" for="deslocamento">0 dias</output></label>
+      <input type="range" id="deslocamento" min="-15" max="15" step="1" value="0">
+
+      <button type="button" id="hoje">Voltar para hoje</button>
+    </form>
+  </main>
+
+  <footer>Calculado no navegador a partir da Lua Nova de 6 jan 2000 (18h14 UTC), ciclo sinódico de 29,53058867 dias.</footer>
+
+  <script src="/lua.js"></script>
+</body>
+</html>
